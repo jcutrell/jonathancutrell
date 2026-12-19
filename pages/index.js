@@ -1,13 +1,18 @@
 import React from 'react'
 
 import styled, { keyframes } from 'styled-components'
-import { getAllContentIn, getAllContent } from '../helpers/content-helpers'
+import {
+  getAllContentIn,
+  getAllContent,
+  getEpisodes,
+} from '../helpers/content-helpers'
 
 import Layout from '../layouts/Layout'
 import Footer from '../components/footer'
 import { LinkWithArrow } from '../components/shared'
 import Link from 'next/link'
 import Image from 'next/image'
+import Head from 'next/head'
 import GarnerLogo from '../components/icons/garner-logo'
 import DtLogo from '../components/icons/dt-logo'
 
@@ -415,7 +420,9 @@ const Experience = ({ episodes = [] }) => {
             in over 200 countries.
             <br />
             <Link href={'/episodes'}>
-              Latest episode: {episodes.length ? episodes[0].title : ''}
+              {episodes.length
+                ? `Latest episode: ${episodes[0].title}`
+                : 'Listen to episodes'}
             </Link>
           </div>
         </WorkItem>
@@ -441,6 +448,9 @@ class BlogIndex extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle}>
+        <Head>
+          <title>Jonathan Cutrell</title>
+        </Head>
         <Header picRef={this.headerPicRef} />
         <FlexWrap>
           <div>
@@ -467,11 +477,13 @@ export async function getStaticProps() {
   // will receive `posts` as a prop at build time
   const posts = await getAllContent()
   const values = await getAllContentIn({ folder: 'values' })
+  const episodes = await getEpisodes({ pageSize: 1 })
 
   return {
     props: {
       posts,
       values,
+      episodes: episodes.collection,
     },
   }
 }
