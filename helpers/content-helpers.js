@@ -133,7 +133,10 @@ export async function getAllEpisodes() {
   return await getEpisodes({ page: 1, pageSize: 2000 })
 }
 
-export const pubDate = (date) => `${DateTime.fromISO(date).toLocaleString()}`
+// Fixed zone and locale so the build server and every browser render the same
+// string (otherwise US visitors see the previous day and hydration fails).
+export const pubDate = (date) =>
+  DateTime.fromISO(date, { zone: 'utc' }).setLocale('en-US').toLocaleString()
 
 export const duration = (durationInSeconds) =>
   `~${Math.round(durationInSeconds / 60)}m`

@@ -42,6 +42,12 @@ const config = {
     ]
   },
 
+  images: {
+    // Netlify's image CDN (/_ipx) returns 500 for these images, including
+    // ones served through the /assets rewrite. Serve the files as-is.
+    unoptimized: true,
+  },
+
   pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'md', 'mdx'],
 }
 
